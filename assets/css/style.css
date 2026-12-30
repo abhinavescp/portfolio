@@ -438,6 +438,19 @@ img {
   max-width: 100%;
 }
 
+/* Hero logos link to each organisation's website */
+.hero-logo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero-tool-icon .hero-logo-link {
+  width: 100%;
+  height: 100%;
+}
+
 .hero-tool-name {
   font-size: 0.72rem;
   font-weight: 500;
@@ -937,6 +950,61 @@ img {
 .timeline-role {
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+/* Logos sit at the outer edge: far left for work, far right for academics */
+.timeline-card {
+  position: relative;
+}
+
+.timeline-logo {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 88px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.timeline-card-left .timeline-logo {
+  left: 16px;
+}
+
+.timeline-card-right .timeline-logo {
+  right: 16px;
+}
+
+.timeline-card-left .timeline-card:has(.timeline-logo) {
+  padding-left: 116px;
+}
+
+.timeline-card-right .timeline-card:has(.timeline-logo) {
+  padding-right: 116px;
+}
+
+/* The BIT Sindri crest is tall and narrow, so it needs more height to look as large as the others */
+.timeline-logo[src*="Birsa"] {
+  height: 80px;
+}
+
+/* The one-year roles have short boxes, so their text and logo are tighter */
+.timeline-card-compact .timeline-card {
+  padding-top: 0;
+  padding-bottom: 0;
+  gap: 0;
+  line-height: 1.25;
+}
+
+.timeline-card-compact .timeline-org {
+  font-size: 1rem;
+}
+
+.timeline-card-compact .timeline-role {
+  font-size: 0.8rem;
+}
+
+.timeline-card-compact .timeline-logo {
+  height: 30px;
 }
 
 /* ---------- Featured quote ---------- */
@@ -1818,6 +1886,22 @@ img {
     height: auto;
     max-width: none;
     text-align: left;
+  }
+
+  .timeline-logo {
+    width: 64px;
+    height: 44px;
+  }
+
+  .timeline-card-left .timeline-logo,
+  .timeline-card-right .timeline-logo {
+    left: auto;
+    right: 12px;
+  }
+
+  .timeline-card-left .timeline-card:has(.timeline-logo),
+  .timeline-card-right .timeline-card:has(.timeline-logo) {
+    padding: 14px 88px 14px 18px;
   }
 
   .timeline-years-mobile {
