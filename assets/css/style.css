@@ -988,6 +988,11 @@ img {
   height: 80px;
 }
 
+/* The round Value Your Scrap badge has lettering inside, so it needs more height */
+.timeline-logo[src*="value-your-scrap"] {
+  height: 82px;
+}
+
 /* The one-year roles have short boxes, so their text and logo are tighter */
 .timeline-card-compact .timeline-card {
   padding-top: 0;
