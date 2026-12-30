@@ -1996,3 +1996,62 @@ img {
     bottom: 16px;
   }
 }
+
+/* ---------- Slide viewer (click to enlarge) ---------- */
+.gallery-item.has-image img {
+  cursor: zoom-in;
+}
+
+.slide-viewer {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(2, 30, 42, 0.94);
+}
+
+.slide-viewer::backdrop {
+  background: transparent;
+}
+
+.slide-viewer-stage {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 56px 16px 16px;
+}
+
+.slide-viewer-stage img {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.slide-viewer.is-zoomed .slide-viewer-stage img {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+.slide-viewer-close {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #02364a;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}

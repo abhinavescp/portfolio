@@ -365,3 +365,57 @@ function initChatWidget() {
     }
   });
 }
+
+/* Click to enlarge the slides in a project gallery. Click the enlarged slide again for full size. */
+document.addEventListener("DOMContentLoaded", function () {
+  var slides = document.querySelectorAll(".gallery-item.has-image img");
+  if (!slides.length || typeof HTMLDialogElement !== "function") return;
+
+  var box = document.createElement("dialog");
+  box.className = "slide-viewer";
+  box.setAttribute("aria-label", "Enlarged slide");
+  box.innerHTML =
+    '<button type="button" class="slide-viewer-close" aria-label="Close">&times;</button>' +
+    '<div class="slide-viewer-stage"><img alt=""></div>';
+  document.body.appendChild(box);
+
+  var stage = box.querySelector(".slide-viewer-stage");
+  var large = stage.querySelector("img");
+
+  function open(img) {
+    large.src = img.currentSrc || img.src;
+    large.alt = img.alt;
+    box.classList.remove("is-zoomed");
+    box.showModal();
+    document.body.style.overflow = "hidden";
+  }
+
+  slides.forEach(function (img) {
+    img.setAttribute("tabindex", "0");
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", "Enlarge: " + img.alt);
+    img.addEventListener("click", function () {
+      open(img);
+    });
+    img.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open(img);
+      }
+    });
+  });
+
+  large.addEventListener("click", function () {
+    box.classList.toggle("is-zoomed");
+    stage.scrollTo(0, 0);
+  });
+  stage.addEventListener("click", function (event) {
+    if (event.target === stage) box.close();
+  });
+  box.querySelector(".slide-viewer-close").addEventListener("click", function () {
+    box.close();
+  });
+  box.addEventListener("close", function () {
+    document.body.style.overflow = "";
+  });
+});
