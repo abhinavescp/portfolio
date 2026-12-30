@@ -85,8 +85,8 @@ document.addEventListener("DOMContentLoaded", function () {
       speed: 700,
       pagination: { el: ".testimonial-swiper .swiper-pagination", clickable: true },
       breakpoints: {
-        720: { slidesPerView: 2 },
-        1024: { slidesPerView: 3 },
+        800: { slidesPerView: 2 },
+        1180: { slidesPerView: 3 },
       },
     });
 

@@ -1159,6 +1159,29 @@ img {
 }
 
 /* ---------- Testimonials ---------- */
+/* Cards keep one size on every screen; the screen width only changes how many are shown. */
+.testimonial-swiper {
+  width: calc(100% + 44px);
+  max-width: 398px;
+  left: 50%;
+  margin-left: 0;
+  transform: translateX(-50%);
+  padding: 28px 22px 56px;
+  overflow: hidden;
+}
+
+@media (min-width: 800px) {
+  .testimonial-swiper {
+    max-width: 776px;
+  }
+}
+
+@media (min-width: 1180px) {
+  .testimonial-swiper {
+    max-width: 1154px;
+  }
+}
+
 .testimonial-swiper .swiper-slide {
   height: auto;
 }
@@ -1177,6 +1200,12 @@ img {
   transform-origin: center center;
 }
 
+@media (max-width: 419px) {
+  .testimonial-card {
+    height: 480px;
+  }
+}
+
 .testimonial-card:hover {
   position: relative;
   z-index: 5;
@@ -1189,10 +1218,14 @@ img {
   color: var(--ink);
   font-style: italic;
   margin-bottom: 0;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 9;
-  -webkit-box-orient: vertical;
+}
+
+.testimonial-source {
+  margin: -22px 0 0;
+  text-align: right;
+  font-size: 10px;
+  font-style: italic;
+  color: #8fa6af;
 }
 
 .testimonial-header {
