@@ -545,7 +545,7 @@ img {
   color: #02364a;
   font-weight: 700;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5), 0 12px 30px rgba(117, 226, 224, 0.55);
-  animation: dashboardTremble 0.5s linear 1.2s 10;
+  animation: dashboardTremble 2.5s linear 1.2s infinite;
 }
 
 .btn-dashboard:hover,
@@ -553,30 +553,31 @@ img {
   animation: none;
 }
 
+/* A half-second vibration, then a 2 second rest, repeating */
 @keyframes dashboardTremble {
-  0%, 100% { transform: translate(0, 0) rotate(0); }
-  10% { transform: translate(-2px, 1px) rotate(-0.6deg); }
-  20% { transform: translate(2px, -1px) rotate(0.6deg); }
-  30% { transform: translate(-3px, 0) rotate(-0.4deg); }
-  40% { transform: translate(3px, 1px) rotate(0.4deg); }
-  50% { transform: translate(-2px, -1px) rotate(-0.6deg); }
-  60% { transform: translate(2px, 1px) rotate(0.6deg); }
-  70% { transform: translate(-3px, -1px) rotate(-0.4deg); }
-  80% { transform: translate(3px, 0) rotate(0.4deg); }
-  90% { transform: translate(-1px, 1px) rotate(-0.3deg); }
+  0%, 20%, 100% { transform: translate(0, 0) rotate(0); }
+  2% { transform: translate(-2px, 1px) rotate(-0.6deg); }
+  4% { transform: translate(2px, -1px) rotate(0.6deg); }
+  6% { transform: translate(-3px, 0) rotate(-0.4deg); }
+  8% { transform: translate(3px, 1px) rotate(0.4deg); }
+  10% { transform: translate(-2px, -1px) rotate(-0.6deg); }
+  12% { transform: translate(2px, 1px) rotate(0.6deg); }
+  14% { transform: translate(-3px, -1px) rotate(-0.4deg); }
+  16% { transform: translate(3px, 0) rotate(0.4deg); }
+  18% { transform: translate(-1px, 1px) rotate(-0.3deg); }
 }
 
 /* Visitors who ask for reduced motion get a smaller, movement-only version
-   of the tremble (no rotation), still limited to the same 5 seconds. */
+   (no rotation) on the same rhythm. */
 @keyframes dashboardTrembleSoft {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-2px); }
-  75% { transform: translateX(2px); }
+  0%, 20%, 100% { transform: translateX(0); }
+  2%, 6%, 10%, 14%, 18% { transform: translateX(-3px); }
+  4%, 8%, 12%, 16% { transform: translateX(3px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn-dashboard {
-    animation: dashboardTrembleSoft 0.5s linear 1.2s 10;
+    animation: dashboardTrembleSoft 2.5s linear 1.2s infinite;
   }
 
   .btn-dashboard:hover,
