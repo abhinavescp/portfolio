@@ -594,6 +594,7 @@ img {
 
 .hero-photo-wrap {
   animation-delay: 0.1s;
+  animation-fill-mode: backwards; /* drop the transform afterwards so the photo is redrawn sharp */
 }
 
 .hero-kicker {
